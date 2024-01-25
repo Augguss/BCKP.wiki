@@ -2,10 +2,11 @@
 PPTX info de base bateau, pourquoi backup, risques etc.
 - A check si test théorique
 
+**Moodle BCKP** : https://moodle.cpnv.ch/moodle/course/view.php?id=838
 ### VM's Needed
-Cli
-Windows SRV avec Srv Fichiers
-Srv Web Apache
+- Cli
+- Windows SRV avec Srv Fichiers
+- Srv Web Apache
 
 ### Evaluation
 Rapport (50%)
