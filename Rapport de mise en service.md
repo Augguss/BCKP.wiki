@@ -19,5 +19,7 @@ La solution choisie est **Duplicati**.
 
 ### Politique de backup
 
+
 ### Taille mémoire
+
 
