@@ -17,7 +17,7 @@ SRC3 : https://www.cyberciti.biz/open-source/awesome-backup-software-for-linux-u
 2. UrBackup
 3. Casync
 4. Syncthing
-5. Duplicati
+5. **Duplicati - Choisi**
 6. Dirvish
 7. Bacula
 8. BackupPC

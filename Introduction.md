@@ -9,7 +9,7 @@ PPTX info de base bateau, pourquoi backup, risques etc.
 - Srv Web Apache
 
 ### Evaluation
-Rapport (50%)
+Rapport (50%) changé pour 1/3
 - Présentation de la solution (logiciel)
 - Une analyse de la situation et une justification du matériel
 	- Politique de Backup
@@ -19,8 +19,8 @@ Rapport (50%)
 - L'utilisation d'un cloud partielle, total ou pas du tout
 - Conclusion
 
-Présenter un POC en semaine 7 (20%)
-Présentation orale en semaine 8 a la class (30%)
+Présenter un POC en semaine 7 (20%) changé pour 1/3
+Présentation orale en semaine 8 a la class (30%) changé pour 1/3
 
 #### To do Semaine 1 - Exercice 1
 - Rechercher les acteurs dans le domaine du backup dans les entreprises
