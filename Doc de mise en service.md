@@ -6,7 +6,7 @@ Vous êtes mandaté pour mettre en place une politique de backup à l’aide du 
 Dans cet environnement réseau, il faudra sauvegarder :
 
 - 30 postes nomades (PC Portable) avec des données dessus (5 Go par postes);
-- 1 serveur Web 10Go (debian)  
+- 1 serveur Web 10Go (debian) 
 - 1 serveur AD 40Go (windows serveur)
 - 1 serveur de fichier qui contient :
     -  des communs pour les 4 secteurs de l'entreprise (10 go par secteurs):
@@ -17,7 +17,6 @@ Dans cet environnement réseau, il faudra sauvegarder :
     -  des répertoires personnelles pour les 100 employés (5go par employés)
 
 ## Consignes :
-
 - Vous avez 6 semaines pour faire ce travail (sans compter les vacances scolaires)
 - Travail individuel
 ### Consignes Rapport 
@@ -51,10 +50,8 @@ Dans cet environnement réseau, il faudra sauvegarder :
         - La présentation ne contiendra pas de test pratique
 
 
-
 ---
-
-### Consignes Rapport 
+#### Consignes Rapport  Todo
 - Vous devez rendre un rapport avec au minimum (1/3):
     - Présentation de la solution (logiciel)
     - Une analyse de la situation  
@@ -69,7 +66,12 @@ Dans cet environnement réseau, il faudra sauvegarder :
 # Rapport de mise en service - DGS
 ## Présentation de la solution (logiciel)
 
-Lorem Ipsum
+### Ur Backup
+[Source logiciel](https://www.urbackup.org/)
+
+
+
+
 
 ## Une analyse de la situation
 
@@ -80,7 +82,7 @@ Lorem Ipsum
 ![](20240201_093910.jpg)
 ### Plan de backup
 #### Données initiales
-| Nombre d'élements | Données par machine | Total données |
+| Nombre d'éléments | Données par machine | Total données |
 | ---- | ---- | ---- |
 | 30 PC Portables | 5Go | 150 Go |
 | 1 SRV Web | 10 Go | 10 Go |
@@ -98,7 +100,12 @@ Plan sur une année :
 - En cas de ransomware ou autre virus qui détruit le réseau, bonne chose d'avoir une sauvegarde externe
 
 Plan sur un mois : 
-- 
+- 3 backups complets des données user, le dimanche de chaque semaine
+- 1 complet des données serveur chaque fin de mois
+
+Plan par semaine : 
+- 1 backup complet le dimanche de chaque semaine
+- Pas de backup data serveur
 
 ### Taille mémoire
 
@@ -108,8 +115,16 @@ Choisir SRV Physique ?
 
 ## Implémentation (uniquement POC)
 
+- Vous devrez présenter au professeur un POC (1/3)
+    - La structure du test
+    - Un test de sauvegarde et de restauration de au minimum :
+        - un poste nomade  
+            - Si le système le permet la sauvegarde doit être faite à chaud
+        - un répertoire du serveur de fichier
+        - Le serveur web
 ## Coût
 
 ## L'utilisation d'un cloud partielle, total ou pas du tout
 
 ## Conclusion
+
