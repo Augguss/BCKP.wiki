@@ -14,10 +14,10 @@ SRC2 : https://www.easeus.com/backup-recovery/open-source-backup-software.html
 SRC3 : https://www.cyberciti.biz/open-source/awesome-backup-software-for-linux-unix-osx-windows-systems/
 
 1. BorgBackup
-2. UrBackup
+2. UrBackup - **Choisi**
 3. Casync
 4. Syncthing
-5. **Duplicati - Choisi**
+5. **Duplicati - ~~Choisi~~**
 6. Dirvish
 7. Bacula
 8. BackupPC

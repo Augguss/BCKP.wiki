@@ -133,3 +133,6 @@ cpnv@srv-web:~$
 
 ---
 
+urbackupclientctl add-backupdir -d /var/www/html
+
+![](assets/Pasted%20image%2020240307160113.png)

@@ -32,7 +32,7 @@ Dans cet environnement réseau, il faudra sauvegarder :
     - Conclusion
 ### Consignes POC
 - Vous devrez présenter au professeur un POC (1/3)
-    - La structure du test
+    - La structure du test (Schéma)
     - Un test de sauvegarde et de restauration de au minimum :
         - un poste nomade  
             - Si le système le permet la sauvegarde doit être faite à chaud
@@ -53,11 +53,11 @@ Dans cet environnement réseau, il faudra sauvegarder :
 ---
 #### Consignes Rapport  Todo
 - Vous devez rendre un rapport avec au minimum (1/3):
-    - Présentation de la solution (logiciel)
+    - Présentation de la solution (logiciel) : OK
     - Une analyse de la situation  
-        - Politique de Backup, planification des backups  
-        - Taille mémoire
-    - Une justification du matériel  
+        - Politique de Backup, planification des backups  : OK
+        - Taille mémoire :
+    - Une justification du matériel : 
     - Implémentation (uniquement POC)  
     - Coût
     - L'utilisation d'un cloud partielle, total ou pas du tout
@@ -66,16 +66,22 @@ Dans cet environnement réseau, il faudra sauvegarder :
 # Rapport de mise en service - DGS
 ## Présentation de la solution (logiciel)
 
-### Ur Backup
+### Qu'est-ce que UrBackup ?
+
+UrBackup est un système de sauvegarde client/serveur Open Source facile à installer, qui, grâce à une combinaison de sauvegardes d'images et de fichiers, assure à la fois la sécurité des données et un temps de restauration rapide.
+- Les sauvegardes de fichiers et d'images sont effectuées pendant que le système fonctionne sans interrompre les processus en cours.
+- UrBackup surveille également en permanence les dossiers que vous souhaitez sauvegarder afin de trouver rapidement les différences avec les sauvegardes précédentes. C'est pourquoi les sauvegardes incrémentielles de fichiers sont très rapides.
+- Vos fichiers peuvent être restaurés via l'interface web, via le client ou l'explorateur Windows, tandis que les sauvegardes de volumes de disques peuvent être restaurées à l'aide d'une clé USB amorçable (restauration "bare metal").
+- Une interface web facilite la mise en place de votre propre serveur de sauvegarde. Pour une impression rapide, veuillez regarder les captures d'écran ici.
+
+D'après leur site web, il existe actuellement plus de 21 000 instances de serveur UrBackup en cours d'exécution (avec mise à jour automatique activée), certaines instances ayant des centaines de clients actifs.
+
+D'autres points forts qu'ils mettent en avant sur leur site web. 
+![](assets/Pasted%20image%2020240307125325.png)
+#### Sources
 [Source logiciel](https://www.urbackup.org/)
-
-
-
-
-
+[Site Web Officiel](https://www.urbackup.org/)
 ## Une analyse de la situation
-
-Lorem Ipsum
 
 ### Politique de Backup, planification des backups
 
@@ -122,9 +128,19 @@ Choisir SRV Physique ?
             - Si le système le permet la sauvegarde doit être faite à chaud
         - un répertoire du serveur de fichier
         - Le serveur web
+
+
+### Schéma
+
+![](assets/20240229_102729.jpg)
+
 ## Coût
+
+Comme mentionné au début du document, Ur Backup est open source et totalement gratuit. Il n'y a donc pas de coût logiciel.
 
 ## L'utilisation d'un cloud partielle, total ou pas du tout
 
+Dans la version installé lors du projet, aucun cloud n'est utilisé ou mentionné dans la documentation officielle du produit
 ## Conclusion
+
 
