@@ -70,7 +70,7 @@ cpnv@srv-web:/var/www/html$ sudo nano index.html
 
 ```
 
-## Binary Linux client (command line only; with auto-update; x86/AMD64/ARMv6+/ARM64)
+Binary Linux client (command line only; with auto-update; x86/AMD64/ARMv6+/ARM64)
 
 _Only this Linux client is auto-updated from the UrBackup server_
 

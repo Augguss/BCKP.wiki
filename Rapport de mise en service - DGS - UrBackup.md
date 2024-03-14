@@ -150,7 +150,7 @@ Pour les disques, en estimant que 4To serait la taille disponible idéale selon 
 	- Source : Sur la même page que le serveur dans les options de configuration, image en dessous
 
 ![](assets/Pasted%20image%2020240314111454.png)
-## L'utilisation d'un cloud partielle, total ou pas du tout
+## L'utilisation d'un cloud
 
 Dans la version installé lors du projet, aucun cloud n'est utilisé ou mentionné dans la documentation officielle du produit.
 ## Conclusion
@@ -158,15 +158,11 @@ Dans la version installé lors du projet, aucun cloud n'est utilisé ou mentionn
 UrBackup est un logiciel de sauvegarde qui présente à la fois des points forts et des points faibles. Mon expérience personnelle avec ce logiciel m'a permis d'identifier certains de ses aspects positifs ainsi que des défis rencontrés lors de son utilisation.
 
 **Points forts :**
-
 1. **Rapidité :** UrBackup se distingue par sa rapidité d'exécution, tant dans les sauvegardes que les restaurations, les 2 pouvant être faites à chaud, ce qui limite les temps d'arrêt des systèmes.
-
 2. **Intuitivité :** L'interface utilisateur d'UrBackup est conçue de manière intuitive, facilitant ainsi la mise en place, configuration et l'utilisation du logiciel, même pour les utilisateurs moins expérimentés.
 
 **Points faibles :**
-
 1. **Absence de cloud :** Un des inconvénients majeurs d'UrBackup est l'absence de fonctionnalités de stockage dans le cloud intégrées. Cela dit il y a des options dans la configuration pour avoir un serveur de backup distant, ou serveur "internet" comme ils l'appellent dans les options.
-
 2. **Compatibilité avec les machines Linux :** De manière générale le logiciel ce met en place facilement, mais j'ai eu des difficultés lors de l'utilisation avec des machines Linux. L'erreur que j'ai rencontré était une problème avec les "shadowcopy", cela était dû a une option de configuration de l'agent sous Linux.
 
 En conclusion, UrBackup offre une solution de sauvegarde rapide et facile a mettre en place, mais présente également des lacunes, notamment l'absence de fonctionnalités de stockage cloud intégrées et des difficultés rencontrées avec les machines Linux. Malgré ces défis, UrBackup reste une option viable pour les utilisateurs recherchant une solution de sauvegarde locale efficace.
