@@ -49,7 +49,6 @@ Dans cet environnement réseau, il faudra sauvegarder :
         - Conclusion
         - La présentation ne contiendra pas de test pratique
 
-
 ---
 #### Consignes Rapport  Todo
 - Vous devez rendre un rapport avec au minimum (1/3):
@@ -86,7 +85,7 @@ D'autres points forts qu'ils mettent en avant sur leur site web.
 ### Politique de Backup, planification des backups
 
 ![](20240201_093910.jpg)
-### Plan de backup
+### Plan de backups
 #### Données initiales
 | Nombre d'éléments | Données par machine | Total données |
 | ---- | ---- | ---- |
@@ -117,8 +116,18 @@ Plan par semaine :
 
 ## Une justification du matériel
 
-Choisir SRV Physique ?
+Le serveur choisi en tant que serveur de backup est le PowerEdge R740 de chez Dell
+Lien : https://www.dell.com/fr-fr/shop/cty/pdp/spd/poweredge-r740/per7403r
 
+![](assets/Pasted%20image%2020240309212841.png)
+
+Il offre une architecture évolutive, avec la capacité de prendre en charge un grand nombre de disques durs,  ce qui permet de stocker une quantité importante de données de sauvegarde. Avec le format 2U il est également adapté a un espace plus limité.
+
+Le RAID est pris en charge, il a également des options de connectivité externes pour un éventuel NAS. Sa capacité de traitement élevée et sa mémoire extensible permettent également d'exécuter efficacement des tâches de sauvegarde intensives et de gérer des charges de travail simultanées sans compromettre les performances du système.
+
+En résumé, j'ai choisi le PowerEdge R740 de Dell pour sa combinaison de performances élevées, de capacité de stockage étendue et son prix plutôt raisonnable d'environ 3500 CHF initial. Cela devrait convenir pour les besoins de l'entreprise pour son système de backup.
+
+![](assets/Pasted%20image%2020240314104037.png)
 ## Implémentation (uniquement POC)
 
 - Vous devrez présenter au professeur un POC (1/3)
@@ -128,19 +137,82 @@ Choisir SRV Physique ?
             - Si le système le permet la sauvegarde doit être faite à chaud
         - un répertoire du serveur de fichier
         - Le serveur web
-
-
-### Schéma
+        - Décrire POC, comment a été fait
+### Structure de test - Schéma
 
 ![](assets/20240229_102729.jpg)
+### Sauvegarde est restauration
+
+Pour la sauvegarde ça ce passe sur le serveur de backup, l'interface ce présente comme ceci
+
+![](assets/Pasted%20image%2020240314105833.png)
+On peut voir que le statut de tout les clients pour la sauvegarde de fichiers et de l'image est en "OK".
+
+Menu des sauvegardes
+![](assets/Pasted%20image%2020240314105933.png)
+
+##### Restauration fichiers
+
+![](assets/Pasted%20image%2020240314105947.png)
+
+Si on va sur un dossier, on peut directement restaurer un fichier à chaud si il a été supprimé.
+
+![](assets/Pasted%20image%2020240314110050.png)
+
+##### Restauration image
+
+Pour la restauration image, il faut aller chercher l'iso "UrBackup Restore CD" sur le site de UrBackup
+Lien : https://www.urbackup.org/
+
+![](assets/Pasted%20image%2020240314110413.png)
+
+On lance une nouvelle machine virtuelle avec cet iso et on arrive sur ce menu.
+
+![](assets/Pasted%20image%2020240314110334.png)
+
+![](assets/Pasted%20image%2020240314110545.png)
+
+Après une petite configuration, pour la plupart automatique si on est sur le même réseau, on peut choisir quel client et image on souhaite restaurer
+Il est préférable d'avoir un DHCP pour faire ceci car il ira chercher une IP temporairement pour la "machine" de restore, autrement il faut la configurer manuellement.
+
+![](assets/Pasted%20image%2020240314110611.png)
+
+Après ça il nous donne un résumé de ce que on va lancer, puis le restore commence
+
+![](assets/Pasted%20image%2020240314110849.png)
+
+Une fois terminé on reboot la machine, et on peut accéder a notre machine Windows/Linux restaurée.
 
 ## Coût
 
 Comme mentionné au début du document, Ur Backup est open source et totalement gratuit. Il n'y a donc pas de coût logiciel.
 
+Pour le coût du matériel, il est de environ 3500 CHF au total.
+- 3500 CHF pour le serveur Dell 
+	- Source : https://www.dell.com/fr-fr/shop/cty/pdp/spd/poweredge-r740/per7403r
+Pour les disques, en estimant que 4To serait la taille disponible idéale selon notre plan qui arrive a 3700 Go, on prendrait 5 disques de 960 Go Read Intensive à 560,59 CHF.
+- 560,59x5 = 2 802,95 CHF pour les disques
+	- Source : Sur la même page que le serveur dans les options de configuration, image en dessous
+
+![](assets/Pasted%20image%2020240314111454.png)
 ## L'utilisation d'un cloud partielle, total ou pas du tout
 
-Dans la version installé lors du projet, aucun cloud n'est utilisé ou mentionné dans la documentation officielle du produit
+Dans la version installé lors du projet, aucun cloud n'est utilisé ou mentionné dans la documentation officielle du produit.
 ## Conclusion
 
+UrBackup est un logiciel de sauvegarde qui présente à la fois des points forts et des points faibles. Mon expérience personnelle avec ce logiciel m'a permis d'identifier certains de ses aspects positifs ainsi que des défis rencontrés lors de son utilisation.
+
+**Points forts :**
+
+1. **Rapidité :** UrBackup se distingue par sa rapidité d'exécution, tant dans les sauvegardes que les restaurations, les 2 pouvant être faites à chaud, ce qui limite les temps d'arrêt des systèmes.
+
+2. **Intuitivité :** L'interface utilisateur d'UrBackup est conçue de manière intuitive, facilitant ainsi la mise en place, configuration et l'utilisation du logiciel, même pour les utilisateurs moins expérimentés.
+
+**Points faibles :**
+
+1. **Absence de cloud :** Un des inconvénients majeurs d'UrBackup est l'absence de fonctionnalités de stockage dans le cloud intégrées. Cela dit il y a des options dans la configuration pour avoir un serveur de backup distant, ou serveur "internet" comme ils l'appellent dans les options.
+
+2. **Compatibilité avec les machines Linux :** De manière générale le logiciel ce met en place facilement, mais j'ai eu des difficultés lors de l'utilisation avec des machines Linux. L'erreur que j'ai rencontré était une problème avec les "shadowcopy", cela était dû a une option de configuration de l'agent sous Linux.
+
+En conclusion, UrBackup offre une solution de sauvegarde rapide et facile a mettre en place, mais présente également des lacunes, notamment l'absence de fonctionnalités de stockage cloud intégrées et des difficultés rencontrées avec les machines Linux. Malgré ces défis, UrBackup reste une option viable pour les utilisateurs recherchant une solution de sauvegarde locale efficace.
 
